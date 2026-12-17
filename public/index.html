@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#7a0c1c">
+  <title>A Secret from Santa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+
+  <main>
+    <!-- Login -->
+    <section class="card stage active" id="stage-login">
+      <div class="emoji">&#127877;</div>
+      <h1 id="login-title"></h1>
+      <p class="muted" id="login-sub"></p>
+      <form id="login-form" autocomplete="off">
+        <div>
+          <label for="user">Username</label>
+          <input id="user" name="user" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        </div>
+        <div>
+          <label for="pass">Password</label>
+          <input id="pass" name="pass" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        </div>
+        <div class="error" id="login-error" role="alert"></div>
+        <button type="submit">Unlock the Workshop &#127873;</button>
+      </form>
+    </section>
+
+    <!-- Do you love movies? -->
+    <section class="card stage" id="stage-love">
+      <div class="emoji">&#127916;</div>
+      <h2 id="love-q"></h2>
+      <div class="options" style="margin-top:1.2rem">
+        <button type="button" id="love-yes"></button>
+        <button type="button" id="love-no"></button>
+      </div>
+    </section>
+
+    <!-- "No" path: meme -->
+    <section class="card wide stage" id="stage-poni">
+      <img class="pic" id="poni-img" alt="Poni meme">
+      <div class="placeholder hidden" id="poni-ph"></div>
+      <p><button type="button" class="green" id="poni-next"></button></p>
+    </section>
+
+    <!-- Picture quiz -->
+    <section class="card wide stage" id="stage-quiz">
+      <h2 id="qz-title"></h2>
+      <p class="muted" id="qz-progress"></p>
+      <img class="pic" id="qz-img" alt="Quiz picture">
+      <div class="placeholder hidden" id="qz-ph"></div>
+      <p class="quiz-q" id="qz-q"></p>
+      <div class="options" id="qz-options"></div>
+      <div class="reply" id="qz-reply" role="status"></div>
+      <p><button type="button" class="green hidden" id="qz-next">Next &#10145;&#65039;</button></p>
+    </section>
+
+    <!-- Seat hint -->
+    <section class="card stage" id="stage-seat">
+      <div class="emoji">&#128269;</div>
+      <h2 id="seat-title"></h2>
+      <div class="formula" id="seat-formula"></div>
+      <p id="seat-text"></p>
+      <form id="seat-form" autocomplete="off">
+        <div>
+          <label for="seat-answer">Your number</label>
+          <input id="seat-answer" type="text" inputmode="decimal" autocomplete="off" required>
+        </div>
+        <div class="error" id="seat-error" role="alert"></div>
+        <button type="submit">Check &#10024;</button>
+      </form>
+      <p class="seat-found hidden" id="seat-found"></p>
+      <p><button type="button" class="green hidden" id="seat-next">Continue &#10145;&#65039;</button></p>
+    </section>
+
+    <!-- Final page -->
+    <section class="card wide stage" id="stage-final">
+      <div class="emoji">&#127877;</div>
+      <h1 id="final-title"></h1>
+      <p id="final-msg"></p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

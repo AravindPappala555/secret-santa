@@ -1,0 +1,7 @@
+Dockerfile
+.dockerignore
+docker-compose.yml
+Caddyfile
+.env
+.env.example
+node_modules

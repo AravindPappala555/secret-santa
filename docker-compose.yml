@@ -1,0 +1,27 @@
+# Runs the site plus Caddy, which gets a free HTTPS certificate for $DOMAIN.
+# Usage on the server:  cp .env.example .env  (edit DOMAIN)  then  docker compose up -d --build
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      TRUST_PROXY: "1"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
