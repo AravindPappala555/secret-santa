@@ -38,10 +38,10 @@ module.exports = {
   // Sent to the browser only after the last question is answered.
   seat: {
     title: 'My hint',
-    formula: 'I\'m at \u03C0 \u2212 0.03',
+    formula: 'I\'m at \u03C0 \u2212 0.15',
     instructions: 'Work it out, round it to 2 decimals, ignore the dot and type the number.',
-    answer: '311',
-    wrongMessage: 'Not quite! \u03C0 is 3.14159\u2026 now subtract 0.03.',
+    answer: '299',
+    wrongMessage: 'Not quite! \u03C0 is 3.14159\u2026 do the subtraction again.',
     foundMessage: '\uD83D\uDCBA Yes! That\'s my seat number!'
   },
 
